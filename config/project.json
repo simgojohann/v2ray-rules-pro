@@ -1,0 +1,55 @@
+{
+  "project": "V2Ray Rules Pro",
+  "version": "0.3.2",
+  "defaults": {
+    "fallback": "proxy",
+    "ads_enabled": false
+  },
+  "outputs": {
+    "xray": true,
+    "mihomo": true,
+    "sing_box": true
+  },
+  "outbounds": {
+    "direct": "direct",
+    "proxy": "proxy",
+    "ai": "ai",
+    "media": "media",
+    "game": "game",
+    "telegram": "telegram",
+    "reject": "block"
+  },
+  "tag_catalog": {
+    "geosite": [
+      "cn",
+      "private",
+      "geolocation-!cn",
+      "openai",
+      "anthropic",
+      "google-gemini",
+      "category-ai-!cn",
+      "steam",
+      "epicgames",
+      "blizzard",
+      "riot",
+      "netflix",
+      "disney",
+      "youtube",
+      "bilibili",
+      "telegram",
+      "category-cdn-cn",
+      "category-dev",
+      "category-games",
+      "category-games-!cn",
+      "category-media"
+    ],
+    "geoip": [
+      "cn",
+      "private",
+      "hk",
+      "sg",
+      "jp"
+    ]
+  },
+  "sing_box_rule_set_version": 5
+}

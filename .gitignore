@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+output/
+sources/upstream/v2fly/*.dat
+sources/upstream/v2fly/*.yml
+sources/upstream/v2fly/manifest.json
+
+sources/community/anti-ad/anti-ad-domains.txt
+sources/community/anti-ad/manifest.json
+output-phase*/

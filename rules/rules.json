@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "private-domain",
+      "category": "base",
+      "name": "Private domains",
+      "priority": 10,
+      "action": "direct",
+      "domain_sets": [
+        "private"
+      ],
+      "enabled": true,
+      "source": "legacy/base"
+    },
+    {
+      "id": "private-ip-cn",
+      "category": "base",
+      "name": "Private and China IP",
+      "priority": 20,
+      "action": "direct",
+      "ip_sets": [
+        "private",
+        "cn"
+      ],
+      "enabled": true,
+      "source": "legacy/cn-direct"
+    },
+    {
+      "id": "ads-anti-ad",
+      "category": "advertising",
+      "name": "anti-AD domain filter (optional)",
+      "priority": 25,
+      "action": "reject",
+      "domain_sets": [],
+      "ip_sets": [],
+      "domains": [],
+      "ips": [],
+      "enabled": true,
+      "source": "privacy-protection-tools/anti-AD (MIT)"
+    },
+    {
+      "id": "cn-domain",
+      "category": "domestic",
+      "name": "China domains",
+      "priority": 30,
+      "action": "direct",
+      "domain_sets": [
+        "cn"
+      ],
+      "enabled": true,
+      "source": "legacy/cn-direct"
+    },
+    {
+      "id": "ai-openai",
+      "category": "ai",
+      "name": "OpenAI",
+      "priority": 100,
+      "action": "ai",
+      "domain_sets": [
+        "openai"
+      ],
+      "enabled": true,
+      "source": "legacy/ai"
+    },
+    {
+      "id": "ai-anthropic",
+      "category": "ai",
+      "name": "Anthropic",
+      "priority": 101,
+      "action": "ai",
+      "domain_sets": [
+        "anthropic"
+      ],
+      "enabled": true,
+      "source": "legacy/ai"
+    },
+    {
+      "id": "ai-google",
+      "category": "ai",
+      "name": "Google Gemini",
+      "priority": 102,
+      "action": "ai",
+      "domain_sets": [
+        "google-gemini"
+      ],
+      "enabled": true,
+      "source": "legacy/ai"
+    },
+    {
+      "id": "ai-extended",
+      "category": "ai",
+      "name": "AI services (explicit domains)",
+      "priority": 103,
+      "action": "ai",
+      "domain_sets": [],
+      "domains": [
+        "grok.com",
+        "x.ai",
+        "perplexity.ai",
+        "pplx.ai",
+        "openrouter.ai",
+        "copilot.microsoft.com",
+        "sydney.bing.com",
+        "githubcopilot.com",
+        "smoot.apple.com",
+        "apple-relay.apple.com",
+        "guzzoni.apple.com",
+        "gspe1-ssl.ls.apple.com"
+      ],
+      "enabled": true,
+      "source": "Explicit domains for AI services V2Fly geosite tags do not cover (Grok, Perplexity, OpenRouter, Microsoft Copilot, Apple Intelligence). Verified 2026-12-01 via HTTPS: grok.com 200, x.ai 403 (serves, blocks curl), perplexity.ai/pplx.ai 301, openrouter.ai 200, copilot.microsoft.com 301, sydney.bing.com 400 (serves), githubcopilot.com HTTP 301; Apple hosts confirmed in published Apple Intelligence domain lists (smoot.apple.com, apple-relay.apple.com, guzzoni.apple.com, gspe1-ssl.ls.apple.com). Domestic AI services (DeepSeek, Kimi, Doubao) are deliberately excluded — they are reachable direct from China and need no proxy."
+    },
+    {
+      "id": "game-domains",
+      "category": "games",
+      "name": "Game platforms",
+      "priority": 120,
+      "action": "game",
+      "domain_sets": [
+        "steam",
+        "epicgames",
+        "blizzard",
+        "riot"
+      ],
+      "enabled": true,
+      "source": "legacy/game-direct"
+    },
+    {
+      "id": "media-domains",
+      "category": "streaming",
+      "name": "Streaming media",
+      "priority": 130,
+      "action": "media",
+      "domain_sets": [
+        "netflix",
+        "disney",
+        "youtube",
+        "bilibili"
+      ],
+      "enabled": true,
+      "source": "legacy/media"
+    },
+    {
+      "id": "telegram-domains",
+      "category": "messaging",
+      "name": "Telegram domains",
+      "priority": 140,
+      "action": "telegram",
+      "domain_sets": [
+        "telegram"
+      ],
+      "enabled": true,
+      "source": "legacy/telegram"
+    },
+    {
+      "id": "telegram-ip",
+      "category": "messaging",
+      "name": "Telegram IP",
+      "priority": 141,
+      "action": "telegram",
+      "ip_sets": [],
+      "ips": [
+        "91.108.56.0/22",
+        "91.108.4.0/22",
+        "91.108.8.0/22",
+        "91.108.16.0/22",
+        "91.108.12.0/22",
+        "149.154.160.0/20",
+        "91.105.192.0/23",
+        "91.108.20.0/22",
+        "185.76.151.0/24",
+        "2001:b28:f23d::/48",
+        "2001:b28:f23f::/48",
+        "2001:67c:4e8::/48",
+        "2001:b28:f23c::/48",
+        "2a0a:f280::/32"
+      ],
+      "enabled": true,
+      "source": "core.telegram.org/resources/cidr.txt, fetched 2026-11-30 (Telegram's own published DC list; 9 IPv4 + 5 IPv6). V2Fly geoip no longer ships a geoip:telegram tag (official geoip.dat 2026-11-30 has 253 tags, country codes + private only), so this rule no longer depends on it. The legacy snapshot's 95.161.64.0/20 is NOT in Telegram's published list and was dropped deliberately; re-check cidr.txt if Telegram's ranges change."
+    },
+    {
+      "id": "cdn-cn",
+      "category": "domestic",
+      "name": "China CDN",
+      "priority": 150,
+      "action": "direct",
+      "domain_sets": [
+        "category-cdn-cn"
+      ],
+      "enabled": true,
+      "source": "legacy/cdn-opt"
+    },
+    {
+      "id": "regional-ip",
+      "category": "regional",
+      "name": "HK SG JP IP",
+      "priority": 160,
+      "action": "proxy",
+      "ip_sets": [
+        "hk",
+        "sg",
+        "jp"
+      ],
+      "enabled": true,
+      "source": "legacy/geo-precision"
+    },
+    {
+      "id": "foreign-domain",
+      "category": "proxy",
+      "name": "Non-China domains",
+      "priority": 900,
+      "action": "proxy",
+      "domain_sets": [
+        "geolocation-!cn"
+      ],
+      "enabled": true,
+      "source": "legacy/gfw-proxy"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "v2fly-domain-list-community",
+      "type": "geosite",
+      "url": "https://github.com/v2fly/domain-list-community",
+      "role": "official-baseline",
+      "enabled": true,
+      "sync_implemented": true,
+      "integrity": "SHA-256 sidecar verified before atomic promotion"
+    },
+    {
+      "id": "v2fly-geoip",
+      "type": "geoip",
+      "url": "https://github.com/v2fly/geoip",
+      "role": "official-baseline",
+      "enabled": true,
+      "sync_implemented": true,
+      "integrity": "SHA-256 sidecar verified before atomic promotion"
+    },
+    {
+      "id": "blackmatrix7",
+      "type": "domain-rules",
+      "url": "https://github.com/blackmatrix7/ios_rule_script",
+      "role": "community-supplement",
+      "enabled": false,
+      "sync_implemented": false,
+      "license": "GPL-2.0 metadata; repository README adds restrictive redistribution terms",
+      "status": "archived-2026-11-28",
+      "usage": "reference-only; do not redistribute rule files"
+    },
+    {
+      "id": "acl4ssr",
+      "type": "domain-rules",
+      "url": "https://github.com/ACL4SSR/ACL4SSR",
+      "role": "community-supplement",
+      "enabled": false,
+      "sync_implemented": false,
+      "license": "CC-BY-SA-4.0",
+      "usage": "reference-only until attribution and share-alike compliance is explicitly implemented"
+    },
+    {
+      "id": "anti-ad",
+      "type": "domain-rules",
+      "url": "https://github.com/privacy-protection-tools/anti-AD",
+      "role": "optional-ad-filter",
+      "enabled": false,
+      "sync_implemented": true,
+      "license": "MIT",
+      "asset": "anti-ad-domains.txt",
+      "format": "plain-domain-hosts-v1",
+      "usage": "optional advertising module; off by default"
+    },
+    {
+      "id": "dustinwin-ruleset-geodata",
+      "type": "reference",
+      "url": "https://github.com/DustinWin/ruleset_geodata",
+      "role": "architecture-reference",
+      "enabled": false,
+      "sync_implemented": false,
+      "license": "GPL-3.0",
+      "usage": "study source composition and build design; do not copy data/code into this project"
+    }
+  ],
+  "note": "V2Fly is the default data baseline. anti-AD is an optional MIT-licensed domain source and is fetched only when explicitly requested. BlackMatrix7, ACL4SSR and DustinWin are reference-only pending source-specific legal/compatibility review; their files are not redistributed."
+}

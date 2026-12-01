@@ -1,0 +1,5 @@
+{
+  "rules": [
+    { "type": "field", "domain": ["geosite:category-cdn-cn"], "outboundTag": "direct" }
+  ]
+}

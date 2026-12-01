@@ -1,0 +1,10 @@
+port: 7890
+mode: rule
+proxies:
+  - {name: direct, type: direct}
+  - {name: proxy, type: direct}
+  - {name: ai, type: direct}
+  - {name: media, type: direct}
+  - {name: game, type: direct}
+  - {name: telegram, type: direct}
+  - {name: block, type: reject}

@@ -1,0 +1,5 @@
+{
+  "rules": [
+    { "type": "field", "domain": ["geosite:steam", "geosite:epicgames", "geosite:blizzard", "geosite:riot"], "outboundTag": "direct" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "log": {"level": "warn"},
+  "outbounds": [
+    {"type": "direct", "tag": "direct"},
+    {"type": "direct", "tag": "proxy"},
+    {"type": "direct", "tag": "ai"},
+    {"type": "direct", "tag": "media"},
+    {"type": "direct", "tag": "game"},
+    {"type": "direct", "tag": "telegram"},
+    {"type": "block", "tag": "block"}
+  ],
+  "route": {"rules": [], "rule_set": [], "final": "proxy"}
+}

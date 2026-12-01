@@ -1,0 +1,14 @@
+{
+  "log": {"loglevel": "warning"},
+  "inbounds": [],
+  "outbounds": [
+    {"tag": "direct", "protocol": "freedom"},
+    {"tag": "proxy", "protocol": "blackhole"},
+    {"tag": "ai", "protocol": "blackhole"},
+    {"tag": "media", "protocol": "blackhole"},
+    {"tag": "game", "protocol": "blackhole"},
+    {"tag": "telegram", "protocol": "blackhole"},
+    {"tag": "block", "protocol": "blackhole"}
+  ],
+  "routing": {"domainStrategy": "IPIfNonMatch", "rules": []}
+}
